@@ -1,7 +1,7 @@
 """gerar_paginas.py · gera as páginas do nud-lab a partir de uma página-modelo só (`_modelo.html`)
 e dos posts da pasta `_posts/` (um arquivo por post).
 
-Cada capítulo vira uma pasta com o seu index.html (/diario/, /noa/, /nudfm/, /sobre/), pro Google
+Cada capítulo vira uma pasta com o seu index.html (/diario/, /noa/, /nudfm/, /sobre/, /metodo/), pro Google
 enxergar cada um. Por fora o site continua igual: o menu troca o conteúdo sem recarregar, só que o
 endereço é de verdade (sem #). Os links antigos com # são levados pro endereço novo.
 
@@ -35,6 +35,7 @@ PAGINAS = [  # (pasta, capítulo que abre, título)
     ("noa", "noa", "Noa · nud-lab"),
     ("nudfm", "nudfm", "NUD.FM · nud-lab"),
     ("sobre", "sobre", "Sobre · nud-lab"),
+    ("metodo", "metodo", "Método humano-IA · nud-lab"),
 ]
 
 
