@@ -162,6 +162,7 @@ body.na-home #tars{display:none}
     <li><a href="noa/" data-s="noa">NOA<span class="pts"></span><span class="num">II</span></a></li>
     <li><a href="nudfm/" data-s="nudfm">NUD.FM<span class="pts"></span><span class="num">III</span></a></li>
     <li><a href="sobre/" data-s="sobre">SOBRE<span class="pts"></span><span class="num">IV</span></a></li>
+    <li><a href="metodo/" data-s="metodo">MÉTODO HUMANO-IA<span class="pts"></span><span class="num">V</span></a></li>
   </ul></nav>
   <a class="cafe-txt" href="https://buymeacoffee.com/whatevertr" target="_blank" rel="noopener noreferrer"><b>$</b> ./buy_me_a_coffee <span class="cur">▌</span></a>
   <div class="rodape">
@@ -241,6 +242,17 @@ body.na-home #tars{display:none}
   </section>
 
   <section class="secao" id="s-sobre"><div class="lista"><div class="item">tô pensando ainda como explicar</div></div></section>
+
+  <section class="secao" id="s-metodo"><h2 class="cab">MÉTODO HUMANO-IA</h2><div class="lista post">
+<p>O Método Constelação é um método de gerenciamento de fluxo de contexto para trabalho humano-IA em convívio contínuo, trabalho contínuo que permite multitask sem perda de organização ou de contexto. A IA, a partir do perfil thinker, interage com você num convívio contínuo, sem ferramentas elaboradas de memória: apenas um fluxo de contexto navegável por IA, que permite que o seu agente encontre as informações e mantenha um contexto mínimo na janela de contexto útil, para que o trabalho continue de um projeto para o outro sem novas explicações. É como ter um gerente regional para cada região/tema da sua carreira ou vida. <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">github.com/whatevertr/nud-constellation-method</a></p>
+<a href="https://whatevertr.github.io/nud-lab/assets/metodo/context-flow-day.svg" target="_blank" rel="noopener noreferrer" title="abrir o fluxo em tamanho grande"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/metodo/context-flow-night.svg"><img src="assets/metodo/context-flow-day.svg" alt="Fluxo de contexto, com a memória curta, média e longa de cada lugar: de qualquer provedor ao contexto da galaxy, aos agentes configurados pelas três skills e ao contexto da mission, do log e do módulo; o resultado volta pra você, e o thinker decide com você e conduz o manager e os workers" style="width:100%;height:auto" loading="lazy"></picture></a>
+<p>Três documentos dizem o que o agente recebe de informação, com apenas três perfis de agente (thinker, manager e worker) que especificam o cargo/função de cada agente para uma cadeia de delegação clara no workflow de trabalho, junto com uma hierarquia de memória a partir de: regras globais; configuração imediata de agentes; e setorização de conhecimento consolidado, que funcionam como a memória do seu agente de forma fluida e de fácil gerenciamento.</p>
+<p>Gerenciar é o mesmo que trabalhar com uma pessoa: percebeu uma informação errada? Pergunta de onde ela veio. Os pisos epistêmicos e as regras de redação dão direcionamento claro sobre conferência. Vale reforçar: se você é o tipo de pessoa que xinga a IA quando se irrita com o trabalho, esse workflow não funciona, pelo mesmo motivo que não funciona com pessoas. O sistema de memória acumula a memória de que você é um babaca! E o objetivo do trabalho passa a ser agradar ao babaca, e não finalizar o projeto... 😃 just saying</p>
+<p>A partir desse método, hoje eu consigo trabalhar, estudar e gerenciar vários temas da minha vida ao mesmo tempo, de maneira dinâmica, sem sacrificar o meu lazer e sem abandonar projetos pela metade (porque o agente lembra, então nunca é abandono, é sempre uma pausa). Consigo destilar minhas técnicas e conhecimentos em documentos que posso carregar para qualquer provedor, e tudo isso sem sacrificar a qualidade. Muito pelo contrário: percebo que a qualidade do meu trabalho e das minhas tarefas melhorou muito, porque tenho tempo pra pensar e tomar decisões melhores.</p>
+<p>O nud-lab é, ao mesmo tempo, um hobby onde eu junto vários interesses e me divirto produzindo, e a POC da extensão da minha capacidade produtiva com o Método Constelação.</p>
+<p>Se o método é útil de forma geral, ou é apenas um método personalizado para neurodivergentes como eu, bom... estou tentando descobrir através de bench e pesquisas. Mas, de qualquer maneira, espero que seja útil para mais pessoas.</p>
+<p>No meu GitHub você encontra o repositório do método, com uma skill de instalação que te auxilia (ou melhor, que auxilia o seu agente a instalar o método pra você), uma skill de criação de contexto organizado, com regras de redação e pisos epistêmicos, e também um painel de controle, que ajuda a gerenciar o contexto visualmente, além de ser lindo 🤍 e educativo. Mas ele não é obrigatório: o método funciona a partir de arquivos .md/.jsonl/.json/.py + organização de pastas, bem tranquilo 🤭 <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">github.com/whatevertr/nud-constellation-method</a></p>
+  </div></section>
 </main>
 </div>
 
@@ -249,6 +261,7 @@ body.na-home #tars{display:none}
 // com caminho relativo, elas iam procurar no endereço novo e falhavam na primeira visita (01/11/2026).
 // Então, antes de qualquer troca de endereço, todo caminho de imagem vira absoluto.
 document.querySelectorAll('img[src]').forEach(i=>i.setAttribute('src',i.src));
+document.querySelectorAll('source[srcset]').forEach(s=>s.setAttribute('srcset',new URL(s.getAttribute('srcset'),location.href).href));
 // o filtro do diário: mostra só os posts do tipo escolhido; //TUDO_ mostra todos
 document.querySelectorAll('.filtro button').forEach(b=>b.addEventListener('click',()=>{
  const t=b.dataset.tipo;
@@ -264,7 +277,7 @@ function mostra(s,primeira){
   // na página inicial o Tars não aparece: ele só chega depois que um capítulo é aberto
   document.body.classList.toggle('na-home', alvo.id==='s-home');
   // o título da aba acompanha o capítulo aberto
-  document.title={diario:'Diário de Bordo · nud-lab',noa:'Noa · nud-lab',nudfm:'NUD.FM · nud-lab',sobre:'Sobre · nud-lab'}[s]||'nud-lab · o caderno de laboratório da whatevertr';
+  document.title={diario:'Diário de Bordo · nud-lab',noa:'Noa · nud-lab',nudfm:'NUD.FM · nud-lab',sobre:'Sobre · nud-lab',metodo:'Método humano-IA · nud-lab'}[s]||'nud-lab · o caderno de laboratório da whatevertr';
   document.querySelectorAll('.sumario a').forEach(a=>a.classList.toggle('ativo',a.dataset.s===s));
   // no celular o menu fica em cima: desce até o conteúdo que acabou de trocar
   // ao abrir a página ela já está no topo: só no celular desce, e depois do primeiro desenho (sem forçar o layout)
@@ -275,7 +288,7 @@ function mostra(s,primeira){
 const RAIZ=document.body.dataset.raiz, INICIAL=document.body.dataset.inicial;
 const BASE=new URL(RAIZ||'./', location.href).pathname;   // a raiz do site, calculada uma vez (o endereço muda a cada clique)
 function urlDe(s){return BASE+(s?s+'/':'');}
-function capituloDoEndereco(){for(const s of ['diario','noa','nudfm','sobre']){if(location.pathname===urlDe(s))return s;}return '';}
+function capituloDoEndereco(){for(const s of ['diario','noa','nudfm','sobre','metodo']){if(location.pathname===urlDe(s))return s;}return '';}
 document.querySelectorAll('.sumario a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();
   // clicar de novo no capítulo que já está aberto volta pra página inicial
   if(a.classList.contains('ativo')){history.pushState(null,'',urlDe(''));mostra('');return;}
@@ -283,7 +296,7 @@ document.querySelectorAll('.sumario a').forEach(a=>a.addEventListener('click',ev
 addEventListener('popstate',()=>mostra(capituloDoEndereco()));
 // links antigos com # (nud-lab/#noa) vão pro endereço novo (nud-lab/noa/)
 const velho=location.hash.slice(1);
-if(['diario','noa','nudfm','sobre'].includes(velho)){history.replaceState(null,'',urlDe(velho));mostra(velho,true);}
+if(['diario','noa','nudfm','sobre','metodo'].includes(velho)){history.replaceState(null,'',urlDe(velho));mostra(velho,true);}
 // o link antigo de um ensaio leva pro ensaio no site da Noa
 else if(Object.hasOwn(ENSAIOS_FORA,velho)){mostra('noa',true);location.replace(ENSAIOS_FORA[velho]);}else{mostra(INICIAL,true);}
 </script>
