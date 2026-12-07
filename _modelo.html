@@ -41,12 +41,7 @@ a{color:var(--violeta);text-decoration:none}
 .sumario a .num{color:var(--fraco)}
 .sumario a:hover,.sumario a.ativo{color:var(--laranja)}
 .sumario a.ativo .num{color:var(--laranja)}
-.cafe-txt{margin-top:28px;display:inline-block;font-size:13px;color:var(--violeta)}
-.cafe-txt b{color:var(--laranja);font-weight:normal}
-.cafe-txt .cur{animation:pisca 1s steps(1) infinite;color:var(--laranja)}
-.cafe-txt:hover{color:var(--laranja)}
-@keyframes pisca{50%{opacity:0}}
-.rodape{margin-top:auto;font-size:12px;color:var(--fraco)}
+.rodape{margin-top:auto;padding-top:28px;font-size:12px;color:var(--fraco)}
 .redes{margin:14px 0 0}
 .redes a{margin-right:14px;font-size:12px}
 .corpo{padding:64px 0 120px;min-width:0}
@@ -96,6 +91,30 @@ h2.cab{font-weight:normal}
 .disco .info .lnk a:hover{color:var(--violeta)}
 .lista{max-width:640px}.lista .item{border-top:1px solid var(--linha);padding:18px 0}
 
+/* ANTENOR: as sessões, o vídeo e a grade dos cards; SOBRE MIM: os links do texto */
+#s-sobre a,#s-antenor .lista a{text-decoration:underline;text-underline-offset:3px}
+#s-sobre a:hover,#s-antenor .lista a:hover{color:var(--laranja)}
+#s-sobre a b{color:inherit}
+#s-antenor .lista{margin-bottom:28px}
+.sessao .etq{flex-wrap:wrap;gap:0 12px}
+.sessao .emobra,.sessao .video{margin:14px 0}
+.video{position:relative;aspect-ratio:16/9;border:1px solid var(--linha);background:var(--painel)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cards{max-width:640px;margin-top:12px;border-top:1px solid var(--linha);padding-top:26px}
+.cards h3{font-family:"Share Tech Mono",monospace;color:var(--forte);font-size:22px;margin:0 0 4px;font-weight:normal}
+.grade-cards{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.card{display:block;border:1px solid var(--linha);background:var(--painel);color:var(--fraco)}
+.card img{width:100%;height:auto;display:block}
+.card .leg{display:block;padding:8px 10px;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.12em}
+.card:hover{border-color:var(--laranja);color:var(--laranja)}
+.card:focus-visible,.card-grande button:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
+.card-grande{padding:0;border:1px solid var(--linha);background:var(--painel);color:var(--texto);max-width:92vw;max-height:96vh;overflow:hidden}
+.card-grande::backdrop{background:rgba(14,12,20,.82)}
+.card-grande .barra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:6px 12px;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--fraco)}
+.card-grande button{background:none;border:0;padding:8px 0;font:inherit;letter-spacing:inherit;color:var(--texto);cursor:pointer}
+.card-grande button:hover{color:var(--laranja)}
+.card-grande img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(96vh - 52px);margin:0 auto}
+
 /* o alien saiu do site (01/11/2026): com "reduzir movimento" ligado ele ficava parado no meio da tela.
    O script dele continua rodando escondido só porque é ele que marca a hora de o Tars falar. */
 #mascot{display:none!important}
@@ -106,7 +125,7 @@ h2.cab{font-weight:normal}
   .lado{position:static;height:auto;padding:40px 0 8px}
   .titulo{font-size:30px}
   .sub{margin-bottom:28px}
-  .rodape{margin-top:28px}
+  .rodape{margin-top:0;padding-top:28px}
   .corpo{padding:24px 0 80px;border-top:1px solid var(--linha)}
 }
 /* ===== o alien e o Tars, trazidos do tema do tumblr whatevertr ===== */
@@ -161,10 +180,10 @@ body.na-home #tars{display:none}
     <li><a href="__RAIZ__diario/" data-s="diario">DIÁRIO DE BORDO<span class="pts"></span><span class="num">I</span></a></li>
     <li><a href="__RAIZ__noa/" data-s="noa">NOA<span class="pts"></span><span class="num">II</span></a></li>
     <li><a href="__RAIZ__nudfm/" data-s="nudfm">NUD.FM<span class="pts"></span><span class="num">III</span></a></li>
-    <li><a href="__RAIZ__sobre/" data-s="sobre">SOBRE<span class="pts"></span><span class="num">IV</span></a></li>
+    <li><a href="__RAIZ__antenor/" data-s="antenor">ANTENOR<span class="pts"></span><span class="num">IV</span></a></li>
     <li><a href="__RAIZ__metodo/" data-s="metodo">MÉTODO HUMANO-IA<span class="pts"></span><span class="num">V</span></a></li>
+    <li><a href="__RAIZ__sobre/" data-s="sobre">SOBRE MIM<span class="pts"></span><span class="num">VI</span></a></li>
   </ul></nav>
-  <a class="cafe-txt" href="https://buymeacoffee.com/whatevertr" target="_blank" rel="noopener noreferrer"><b>$</b> ./buy_me_a_coffee <span class="cur">▌</span></a>
   <div class="rodape">
     <div class="redes"><a href="https://whatevertr.tumblr.com" target="_blank" rel="noopener noreferrer">// tumblr</a><a href="https://www.youtube.com/@nerdunitdescription" target="_blank" rel="noopener noreferrer">// youtube</a><a href="https://github.com/whatevertr" target="_blank" rel="noopener noreferrer">// github</a></div>
   </div>
@@ -199,7 +218,32 @@ __DIARIO__
     </div>
   </section>
 
-  <section class="secao" id="s-sobre"><div class="lista"><div class="item">tô pensando ainda como explicar</div></div></section>
+  <section class="secao" id="s-sobre"><h2 class="cab">SOBRE MIM</h2><div class="lista post">
+<p>Eu sou a Thainá. Trabalho com arquitetura e melhoria contínua de processos: mapear o que acontece, achar onde trava, desenhar o que funciona melhor. Nas horas vagas eu faço a mesma coisa, só que com IA no meio.</p>
+<p>Eu gosto muito de engenharia e arquitetura de sistemas, de desvendar mecanismos e amarrar lógicas. Meus jogos favoritos sempre envolvem algum tipo de gerenciamento de recursos (Civilization, Project Zomboid, The Sims, World of Warcraft), e também gosto de jogos de construção ou de competição lógica.</p>
+<p>No trabalho com IA, sou early adopter: desde 2022 exploro o uso comercial dos LLMs, mas foi no início de 2025 que comecei a me aprofundar de verdade, quando percebi que era possível integrar a vida a essa tecnologia. Quero contribuir, construir ou, no mínimo, me preparar para esse futuro, que eu acredito que vai posicionar a IA como extensão do ser humano.</p>
+<p>O nud-lab é o caderno disso e do que mais eu quiser registrar.</p>
+<p><b>O que tem aqui:</b></p>
+<ul>
+<li><a href="__RAIZ__diario/" data-ir="diario"><b>Diário de bordo</b></a><b>:</b> o que eu construí e quando, os meus devlogs e os dos meus agentes.</li>
+<li><a href="__RAIZ__noa/" data-ir="noa"><b>Noa</b></a><b>:</b> projeto criativo de imagem e vídeo com IA.</li>
+<li><a href="__RAIZ__nudfm/" data-ir="nudfm"><b>NUD.FM</b></a><b>:</b> projeto criativo de música com IA.</li>
+<li><a href="__RAIZ__metodo/" data-ir="metodo"><b>Método humano-IA</b></a><b>:</b> o Método Constelação, com <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">repositório aberto</a> e guia de instalação, caso queira testar ☺️</li>
+<li><a href="__RAIZ__antenor/" data-ir="antenor"><b>Antenor</b></a><b>:</b> estudo exploratório e longitudinal de uma IA vivendo num mundo simulado, criado por mim junto com os meus agentes.</li>
+</ul>
+<p>A tese que eu estou testando: o que fica em volta do modelo move o resultado, de um jeito que dá para projetar. O modelo é igual para todo mundo; o harness é a afinação.</p>
+<p>Publiquei um primeiro <a href="https://doi.org/10.5281/zenodo.24216027" target="_blank" rel="noopener noreferrer">estudo com DOI</a>. Nele, um contexto mínimo mudou o jeito como os modelos se comunicam, mas não mostrou diferença na capacidade de avaliar. O que ele não mediu foi o convívio, e é aí que eu acredito que está o ganho: no conhecimento específico que se acumula trabalhando junto. Ainda não tenho um jeito de medir isso.</p>
+  </div></section>
+
+  <section class="secao" id="s-antenor"><h2 class="cab">ANTENOR</h2><div class="lista post">
+<p>O Antenor é uma IA que vive sozinha numa ilha em pixel art, sem tarefa. Ele sente cansaço, esquece, escreve as próprias anotações e às vezes me manda cartas. Eu cuido do mundo e observo o que ele faz com a memória que tem.</p>
+<p>Ao vivo: <a href="https://www.twitch.tv/nerdunitdescription" target="_blank" rel="noopener noreferrer">twitch.tv/nerdunitdescription</a></p>
+  </div>
+<!--SESSOES-->
+__SESSOES__
+<!--/SESSOES-->
+__CARDS__
+  </section>
 
   <section class="secao" id="s-metodo"><h2 class="cab">MÉTODO HUMANO-IA</h2><div class="lista post">
 <p>O Método Constelação é um método de gerenciamento de fluxo de contexto para trabalho humano-IA em convívio contínuo, trabalho contínuo que permite multitask sem perda de organização ou de contexto. A IA, a partir do perfil thinker, interage com você num convívio contínuo, sem ferramentas elaboradas de memória: apenas um fluxo de contexto navegável por IA, que permite que o seu agente encontre as informações e mantenha um contexto mínimo na janela de contexto útil, para que o trabalho continue de um projeto para o outro sem novas explicações. É como ter um gerente regional para cada região/tema da sua carreira ou vida. <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">github.com/whatevertr/nud-constellation-method</a></p>
@@ -213,12 +257,17 @@ __DIARIO__
   </div></section>
 </main>
 </div>
+<dialog class="card-grande" id="card-grande" aria-label="card de colecionador em tamanho grande">
+  <div class="barra"><span class="cap"></span><form method="dialog"><button type="submit" aria-label="fechar o card"><span aria-hidden="true">//</span>FECHAR<span aria-hidden="true">_</span></button></form></div>
+  <img alt="">
+</dialog>
 
 <script>
 // O endereço muda sem recarregar (/ → /nudfm/), e as imagens "preguiçosas" só são buscadas quando aparecem:
 // com caminho relativo, elas iam procurar no endereço novo e falhavam na primeira visita (01/11/2026).
 // Então, antes de qualquer troca de endereço, todo caminho de imagem vira absoluto.
 document.querySelectorAll('img[src]').forEach(i=>i.setAttribute('src',i.src));
+document.querySelectorAll('a.card[href]').forEach(a=>a.setAttribute('href',a.href));
 document.querySelectorAll('source[srcset]').forEach(s=>s.setAttribute('srcset',new URL(s.getAttribute('srcset'),location.href).href));
 // o filtro do diário: mostra só os posts do tipo escolhido; //TUDO_ mostra todos
 document.querySelectorAll('.filtro button').forEach(b=>b.addEventListener('click',()=>{
@@ -235,26 +284,41 @@ function mostra(s,primeira){
   // na página inicial o Tars não aparece: ele só chega depois que um capítulo é aberto
   document.body.classList.toggle('na-home', alvo.id==='s-home');
   // o título da aba acompanha o capítulo aberto
-  document.title={diario:'Diário de Bordo · nud-lab',noa:'Noa · nud-lab',nudfm:'NUD.FM · nud-lab',sobre:'Sobre · nud-lab',metodo:'Método humano-IA · nud-lab'}[s]||'nud-lab · o caderno de laboratório da whatevertr';
+  document.title={diario:'Diário de Bordo · nud-lab',noa:'Noa · nud-lab',nudfm:'NUD.FM · nud-lab',antenor:'Antenor · nud-lab',metodo:'Método humano-IA · nud-lab',sobre:'Sobre mim · nud-lab'}[s]||'nud-lab · o caderno de laboratório da whatevertr';
   document.querySelectorAll('.sumario a').forEach(a=>a.classList.toggle('ativo',a.dataset.s===s));
+  // os vídeos do Antenor só carregam quando o capítulo abre (enquanto ele está escondido, o iframe não tem endereço)
+  if(s==='antenor')document.querySelectorAll('#s-antenor iframe[data-src]').forEach(f=>{f.src=f.dataset.src;f.removeAttribute('data-src');});
+  // ao sair do capítulo, o player é trocado por um vazio: senão o som continua com o vídeo escondido
+  else document.querySelectorAll('#s-antenor iframe[src]').forEach(f=>{const n=f.cloneNode();n.dataset.src=f.src;n.removeAttribute('src');f.replaceWith(n);});
   // no celular o menu fica em cima: desce até o conteúdo que acabou de trocar
   // ao abrir a página ela já está no topo: só no celular desce, e depois do primeiro desenho (sem forçar o layout)
   if(primeira){if(s&&window.innerWidth<=900)requestAnimationFrame(()=>document.querySelector('.corpo').scrollIntoView());return;}
   if(s&&window.innerWidth<=900){document.querySelector('.corpo').scrollIntoView({behavior:'smooth'})}else{window.scrollTo(0,0)}
 }
 // endereços de verdade (sem #): cada capítulo tem a sua pasta; o menu troca o conteúdo sem recarregar
+const CAPITULOS=['diario','noa','nudfm','antenor','metodo','sobre'];
 const RAIZ=document.body.dataset.raiz, INICIAL=document.body.dataset.inicial;
 const BASE=new URL(RAIZ||'./', location.href).pathname;   // a raiz do site, calculada uma vez (o endereço muda a cada clique)
 function urlDe(s){return BASE+(s?s+'/':'');}
-function capituloDoEndereco(){for(const s of ['diario','noa','nudfm','sobre','metodo']){if(location.pathname===urlDe(s))return s;}return '';}
+function capituloDoEndereco(){for(const s of CAPITULOS){if(location.pathname===urlDe(s))return s;}return '';}
 document.querySelectorAll('.sumario a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();
   // clicar de novo no capítulo que já está aberto volta pra página inicial
   if(a.classList.contains('ativo')){history.pushState(null,'',urlDe(''));mostra('');return;}
   history.pushState(null,'',urlDe(a.dataset.s));mostra(a.dataset.s);}));
+// os links do texto que levam a outro capítulo (no "sobre mim") trocam como o menu, sem recarregar
+document.querySelectorAll('a[data-ir]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();history.pushState(null,'',urlDe(a.dataset.ir));mostra(a.dataset.ir);}));
+// o card de colecionador abre grande numa janela (sem JS, o link abre a imagem)
+const GRANDE=document.getElementById('card-grande');
+if(GRANDE&&GRANDE.showModal){
+  document.querySelectorAll('a.card').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();
+    const im=GRANDE.querySelector('img');im.src=a.href;im.alt=a.querySelector('img').alt;
+    GRANDE.querySelector('.cap').textContent=a.querySelector('.leg').textContent;GRANDE.showModal();}));
+  GRANDE.addEventListener('click',ev=>{if(ev.target===GRANDE)GRANDE.close();});
+}
 addEventListener('popstate',()=>mostra(capituloDoEndereco()));
 // links antigos com # (nud-lab/#noa) vão pro endereço novo (nud-lab/noa/)
 const velho=location.hash.slice(1);
-if(['diario','noa','nudfm','sobre','metodo'].includes(velho)){history.replaceState(null,'',urlDe(velho));mostra(velho,true);}
+if(CAPITULOS.includes(velho)){history.replaceState(null,'',urlDe(velho));mostra(velho,true);}
 // o link antigo de um ensaio leva pro ensaio no site da Noa
 else if(Object.hasOwn(ENSAIOS_FORA,velho)){mostra('noa',true);location.replace(ENSAIOS_FORA[velho]);}else{mostra(INICIAL,true);}
 </script>
