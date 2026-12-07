@@ -1,7 +1,7 @@
 """gerar_paginas.py · gera as páginas do nud-lab a partir de uma página-modelo só (`_modelo.html`)
 e dos posts da pasta `_posts/` (um arquivo por post).
 
-Cada capítulo vira uma pasta com o seu index.html (/diario/, /noa/, /nudfm/, /sobre/, /metodo/), pro Google
+Cada capítulo vira uma pasta com o seu index.html (/diario/, /noa/, /nudfm/, /antenor/, /metodo/, /sobre/), pro Google
 enxergar cada um. Por fora o site continua igual: o menu troca o conteúdo sem recarregar, só que o
 endereço é de verdade (sem #). Os links antigos com # são levados pro endereço novo.
 
@@ -21,6 +21,21 @@ O formato de um post (`_posts/AAAA-MM-DD-titulo.md`):
     **negrito**, *itálico*, [link](https://...), ![descrição da imagem](assets/posts/arquivo.webp)
     - item de lista
 
+O formato de uma sessão do Antenor (`_sessoes/AAAA-MM-DD-sessao-NN.md`, lida como os posts):
+    ---
+    sessao: 02                  (obrigatório: o número da sessão)
+    data: 2026-12-03            (obrigatório: AAAA-MM-DD)
+    mundo: v12.2                (obrigatório: a versão do mundo)
+    youtube: https://youtu.be/XXXXXXXXXXX   (opcional: o vídeo; aceita youtu.be/, watch?v=, live/, embed/;
+                                 sem ele, a sessão mostra "a gravação entra aqui em breve")
+    card: 002 | a casa por dentro           (opcional: número | título do card; a imagem é assets/antenor/card-002.webp)
+    ---
+    o corpo em markdown, igual ao dos posts (parágrafos, lista com '- ', **negrito**).
+A página /antenor/ mostra as sessões da mais nova pra mais velha e, no fim, a grade dos cards (em ordem de número),
+montada sozinha pelo campo `card` das sessões. Arquivo sem campo obrigatório, com link de vídeo que não é do
+YouTube, ou com card sem imagem: o gerador RECUSA e diz o motivo.
+
+v0.3.0 · 07/12/2026 · o capítulo do Antenor, o "sobre mim" e o menu novo.
 v0.2.0 · 25/10/2026 · tars (Claude), o thinker do NUD, com a autora.
 """
 import glob, html, os, re
@@ -34,8 +49,9 @@ PAGINAS = [  # (pasta, capítulo que abre, título)
     ("diario", "diario", "Diário de Bordo · nud-lab"),
     ("noa", "noa", "Noa · nud-lab"),
     ("nudfm", "nudfm", "NUD.FM · nud-lab"),
-    ("sobre", "sobre", "Sobre · nud-lab"),
+    ("antenor", "antenor", "Antenor · nud-lab"),
     ("metodo", "metodo", "Método humano-IA · nud-lab"),
+    ("sobre", "sobre", "Sobre mim · nud-lab"),   # o endereço continua /sobre/ (o link antigo não quebra)
 ]
 
 
@@ -93,6 +109,80 @@ def cartao(cab, corpo):
             f'<div class="pe"><span class="tags">{tags}</span>{pe_link}</div></article>')
 
 
+def video_embed(link, arquivo):
+    """O link do YouTube (youtu.be, watch?v=, live/, embed/) vira o endereço do player sem cookies. Outro formato: recusa."""
+    m = re.match(r"https?://(?:www\.|m\.)?(?:youtube\.com|youtube-nocookie\.com)/(?:watch\?(?:[^#\s]*&)?v=|live/|embed/)([A-Za-z0-9_-]{11})(?:[?&#][A-Za-z0-9_=&%.#-]*)?$", link) \
+        or re.match(r"https?://youtu\.be/([A-Za-z0-9_-]{11})(?:[?&#][A-Za-z0-9_=&%.#-]*)?$", link)
+    if not m:
+        raise SystemExit(f"RECUSADO: {arquivo} tem um link de vídeo que não entendi: '{link}' (uso youtu.be/ID, youtube.com/watch?v=ID ou youtube.com/live/ID)")
+    return "https://www.youtube-nocookie.com/embed/" + m.group(1)
+
+
+def ler_sessao(caminho):
+    arq = os.path.basename(caminho)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-sessao-\d{2,}\.md", arq):
+        raise SystemExit(f"RECUSADO: {arq} não segue o nome AAAA-MM-DD-sessao-NN.md")
+    t = open(caminho, encoding="utf-8").read()
+    m = re.match(r"---\n(.*?)\n---\n(.*)", t, re.S)
+    if not m:
+        raise SystemExit(f"RECUSADO: {arq} não começa com o cabeçalho entre ---")
+    cab = dict(l.split(":", 1) for l in m.group(1).splitlines() if ":" in l)
+    cab = {k.strip(): v.strip() for k, v in cab.items()}
+    for campo in ("sessao", "data", "mundo"):
+        if not cab.get(campo):
+            raise SystemExit(f"RECUSADO: {arq} sem '{campo}' no cabeçalho")
+    if not re.fullmatch(r"\d{1,3}", cab["sessao"]):
+        raise SystemExit(f"RECUSADO: {arq}: 'sessao' tem que ser um número (achei '{cab['sessao']}')")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", cab["data"]):
+        raise SystemExit(f"RECUSADO: {arq}: 'data' tem que ser AAAA-MM-DD (achei '{cab['data']}')")
+    if not m.group(2).strip():
+        raise SystemExit(f"RECUSADO: {arq} sem texto depois do cabeçalho")
+    cab["sessao"] = f"{int(cab['sessao']):02d}"
+    if cab.get("youtube"):
+        cab["embed"] = video_embed(cab["youtube"], arq)
+    if cab.get("card"):
+        num, _, titulo = cab["card"].partition("|")
+        num, titulo = num.strip(), titulo.strip()
+        if not re.fullmatch(r"\d{3}", num):
+            raise SystemExit(f"RECUSADO: {arq}: 'card' começa com o número de 3 dígitos (ex.: 002 | título); achei '{cab['card']}'")
+        if not os.path.exists(os.path.join(RAIZ_REPO, "assets", "antenor", f"card-{num}.webp")):
+            raise SystemExit(f"RECUSADO: {arq}: não existe assets/antenor/card-{num}.webp")
+        cab["card_num"], cab["card_titulo"] = num, titulo
+    return cab, m.group(2)
+
+
+def sessao_html(cab, corpo):
+    d = cab["data"]
+    data_br = f"{d[8:10]}/{d[5:7]}/{d[0:4]}"
+    n = cab["sessao"]
+    if cab.get("embed"):
+        # o vídeo só carrega quando o capítulo abre (o endereço fica em data-src; o script do modelo passa pro src)
+        video = (f'<div class="video"><iframe data-src="{html.escape(cab["embed"])}" title="gravação da sessão {n} do Antenor" '
+                 f'loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" '
+                 f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe></div>'
+                 f'<noscript><p><a href="{html.escape(cab["youtube"])}" target="_blank" rel="noopener noreferrer">ver a gravação no youtube ↗</a></p></noscript>')
+    else:
+        video = '<p class="emobra">a gravação entra aqui em breve</p>'
+    return (f'<article class="cartao sessao" id="sessao-{n}"><div class="etq"><span>//SESSÃO {n}_</span>'
+            f'<span><time datetime="{d}">{data_br}</time> · mundo {html.escape(cab["mundo"])}</span></div>'
+            f'{video}<div class="post">{markdown(corpo)}</div></article>')
+
+
+def cards_html(sessoes):
+    cards = sorted((c for c, _ in sessoes if c.get("card_num")), key=lambda c: c["card_num"])
+    if not cards:
+        return ""
+    itens = []
+    for c in cards:
+        n, tit, s = c["card_num"], c["card_titulo"], c["sessao"]
+        alt = f"Card de colecionador #{n} do Antenor, da sessão {s}" + (f": {tit}" if tit else "")
+        itens.append(f'<li><a class="card" href="__RAIZ__assets/antenor/card-{n}.webp" data-card="{n}" aria-label="abrir o card #{n}, sessão {s}, em tamanho grande">'
+                     f'<img src="__RAIZ__assets/antenor/card-{n}.webp" alt="{html.escape(alt)}" width="1080" height="1920" loading="lazy">'
+                     f'<span class="leg">#{n} · sessão {s}</span></a></li>')
+    return ('<section class="cards" aria-labelledby="cards-tit"><h3 id="cards-tit">cards de colecionador</h3>'
+            '<ul class="grade-cards">' + "".join(itens) + "</ul></section>")
+
+
 posts = [ler_post(p) for p in glob.glob(os.path.join(RAIZ_REPO, "_posts", "*.md"))]
 posts.sort(key=lambda x: x[0]["data"], reverse=True)
 diario = "\n".join(cartao(c, b) for c, b in posts)
@@ -108,10 +198,21 @@ def aba(rotulo, valor, ligada):
 abas = [aba("TUDO", "", True)] + [aba(t, t, False) for t in tipos]
 diario = '<div class="filtro" role="group" aria-label="filtrar o diário por tipo">' + "".join(abas) + "</div>\n" + diario
 
+sessoes = [ler_sessao(p) for p in glob.glob(os.path.join(RAIZ_REPO, "_sessoes", "*.md"))]
+sessoes.sort(key=lambda x: (x[0]["data"], x[0]["sessao"]), reverse=True)
+numeros = [c["sessao"] for c, _ in sessoes]
+if len(set(numeros)) != len(numeros):
+    raise SystemExit("RECUSADO: dois arquivos em _sessoes/ com o mesmo número de sessão")
+cards_usados = [c["card_num"] for c, _ in sessoes if c.get("card_num")]
+if len(set(cards_usados)) != len(cards_usados):
+    raise SystemExit("RECUSADO: dois arquivos em _sessoes/ com o mesmo número de card")
+lista_sessoes = "\n".join(sessao_html(c, b) for c, b in sessoes)
+
 modelo = open(os.path.join(RAIZ_REPO, "_modelo.html"), encoding="utf-8").read()
-if "__DIARIO__" not in modelo:
-    raise SystemExit("RECUSADO: o _modelo.html não tem o marcador __DIARIO__")
-modelo = modelo.replace("__DIARIO__", diario)
+for marcador in ("__DIARIO__", "__SESSOES__", "__CARDS__"):
+    if marcador not in modelo:
+        raise SystemExit(f"RECUSADO: o _modelo.html não tem o marcador {marcador}")
+modelo = modelo.replace("__DIARIO__", diario).replace("__SESSOES__", lista_sessoes).replace("__CARDS__", cards_html(sessoes))
 urls = []
 for pasta, inicial, titulo in PAGINAS:
     raiz = "../" if pasta else ""
@@ -128,4 +229,4 @@ with open(os.path.join(RAIZ_REPO, "sitemap.xml"), "w", encoding="utf-8", newline
     for u in urls:
         f.write(f"  <url><loc>{u}</loc></url>\n")
     f.write("</urlset>\n")
-print(f"{len(posts)} posts · {len(urls)} páginas geradas · sitemap ok")
+print(f"{len(posts)} posts · {len(sessoes)} sessões · {len(urls)} páginas geradas · sitemap ok")
