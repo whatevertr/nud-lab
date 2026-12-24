@@ -156,11 +156,10 @@ def sessao_html(cab, corpo):
     data_br = f"{d[8:10]}/{d[5:7]}/{d[0:4]}"
     n = cab["sessao"]
     if cab.get("embed"):
-        # o vídeo só carrega quando o capítulo abre (o endereço fica em data-src; o script do modelo passa pro src)
-        video = (f'<div class="video"><iframe data-src="{html.escape(cab["embed"])}" title="gravação da sessão {n} do Antenor" '
-                 f'loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" '
-                 f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe></div>'
-                 f'<noscript><p><a href="{html.escape(cab["youtube"])}" target="_blank" rel="noopener noreferrer">ver a gravação no youtube ↗</a></p></noscript>')
+        # nenhum player no HTML: vai um link (vale sem JS) com o ID; o script do modelo o troca por um botão
+        yt = html.escape(cab["embed"].rsplit("/", 1)[1])
+        video = (f'<a class="tocar" data-yt="{yt}" data-sessao="{n}" href="https://youtu.be/{yt}" target="_blank" rel="noopener noreferrer">'
+                 f'<span aria-hidden="true">&#9654;&#65038; </span>assistir a sessão {n}</a>')
     else:
         video = '<p class="emobra">a gravação entra aqui em breve</p>'
     return (f'<article class="cartao sessao" id="sessao-{n}"><div class="etq"><span>//SESSÃO {n}_</span>'
