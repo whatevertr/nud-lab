@@ -33,6 +33,7 @@ a{color:var(--violeta);text-decoration:none}
 .marca{font-family:"Share Tech Mono",monospace;font-size:13px;color:var(--fraco);letter-spacing:.12em}
 .titulo{white-space:nowrap;font-family:"Share Tech Mono",monospace;font-size:36px;color:var(--forte);letter-spacing:.12em;margin:10px 0 0;line-height:1.1}
 .titulo b{color:var(--laranja);font-weight:normal}
+.titulo:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
 .sub{color:var(--violeta);margin:6px 0 40px}
 .sumario{list-style:none;margin:0;padding:0}
 .sumario li{margin:0 0 14px}
@@ -88,7 +89,7 @@ h2.cab{font-weight:normal}
 .disco .info span{display:block;font-size:12px;color:var(--fraco)}
 .disco .info .lnk{margin-top:8px;display:flex;gap:16px}
 .disco .info .lnk a{font-size:11px;color:var(--fraco);letter-spacing:.06em}
-.disco .info .lnk a:hover{color:var(--violeta)}
+.disco .info .lnk a:hover{color:var(--laranja)}
 .lista{max-width:640px}.lista .item{border-top:1px solid var(--linha);padding:18px 0}
 
 /* ANTENOR: as sessões, o vídeo e a grade dos cards; SOBRE MIM: os links do texto */
@@ -100,6 +101,10 @@ h2.cab{font-weight:normal}
 .sessao .emobra,.sessao .video{margin:14px 0}
 .video{position:relative;aspect-ratio:16/9;border:1px solid var(--linha);background:var(--painel)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* o botão de assistir (sem JS ele é um link pro youtube); o player só entra depois do clique */
+.tocar{display:inline-block;margin:14px 0;padding:10px 14px;background:var(--painel);border:1px solid var(--linha);border-radius:0;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--violeta);cursor:pointer}
+.tocar:hover{color:var(--laranja);border-color:var(--laranja)}
+.tocar:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
 .cards{max-width:640px;margin-top:12px;border-top:1px solid var(--linha);padding-top:26px}
 .cards h3{font-family:"Share Tech Mono",monospace;color:var(--forte);font-size:22px;margin:0 0 4px;font-weight:normal}
 .grade-cards{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
@@ -150,6 +155,21 @@ body.na-home #tars{display:none}
   #tars svg{animation:tarsRespira 7s cubic-bezier(.4,0,.2,1) infinite;transform-origin:50% 50%;}
   @media (max-width:520px){#tars{left:12vw;width:64px;height:64px;}}
   @media (prefers-reduced-motion:reduce){#tars svg{animation:none!important;}}
+
+/* botão de voltar ao topo: fixo no canto, aparece depois de rolar um pouco (o script tira o hidden) */
+#topo{position:fixed;right:16px;bottom:16px;z-index:56;padding:8px 12px;background:var(--painel);border:1px solid var(--linha);border-radius:0;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--violeta);cursor:pointer}
+#topo[hidden]{display:none}
+#topo:hover{color:var(--laranja);border-color:var(--laranja)}
+#topo:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
+/* CELULAR E TABLET: o Tars só aparece na página de entrada (some quando um capítulo abre), embaixo do índice e antes
+   da linha de links, no fluxo da página (um script o põe ali; sem o script ele não aparece).
+   O balão fica desligado aqui: ele abre pra cima e cairia no índice. */
+@media (max-width:900px){
+  body > #tars{display:none}
+  .lado > #tars{display:none;position:relative;left:auto;bottom:auto;flex:none;margin:14px auto 0}
+  body.na-home .lado > #tars{display:block}
+  .lado > #tars .speech{display:none}
+}
 </style>
 <!-- as fontes moram no próprio site (assets/fonts, licença OFL): a página não espera ninguém de fora -->
 <link rel="preload" href="__RAIZ__assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -174,7 +194,7 @@ body.na-home #tars{display:none}
 <div class="casca">
 <aside class="lado">
   <div class="marca">// whatevertr</div>
-  <h1 class="titulo"><b>[·]</b> nud-lab</h1>
+  <h1 class="titulo" tabindex="-1"><b>[·]</b> nud-lab</h1>
   <p class="sub">o caderno de laboratório</p>
   <nav class="sumario-nav" aria-label="sumário"><ul class="sumario">
     <li><a href="__RAIZ__diario/" data-s="diario">DIÁRIO DE BORDO<span class="pts"></span><span class="num">I</span></a></li>
@@ -214,7 +234,7 @@ __DIARIO__
     <div class="discos">
       <div class="disco"><img src="__RAIZ__assets/nudfm/seamless_station.webp" alt="Capa do disco Seamless Station, da NUD.FM" loading="lazy"><div class="info"><b>Seamless Station</b><span>11 faixas</span><span class="lnk"><a href="https://whatevertr.itch.io/seamless-station" target="_blank" rel="noopener noreferrer">itch.io ↗</a><a href="https://www.youtube.com/watch?v=8rdYh4gDp5I" target="_blank" rel="noopener noreferrer">youtube ↗</a></span></div></div>
       <div class="disco"><img src="__RAIZ__assets/nudfm/seamless_station_prologue.webp" alt="Capa do disco Seamless Station Prologue, da NUD.FM" loading="lazy"><div class="info"><b>Seamless Station Prologue</b><span>4 faixas · grátis</span><span class="lnk"><a href="https://whatevertr.itch.io/seamless-station-prologue" target="_blank" rel="noopener noreferrer">itch.io ↗</a><a href="https://www.youtube.com/watch?v=Jl0AIwaoNDA" target="_blank" rel="noopener noreferrer">youtube ↗</a></span></div></div>
-      <div class="disco"><img src="__RAIZ__assets/nudfm/nebula_valley.webp" alt="Capa do disco Nebula Valley, da NUD.FM" loading="lazy"><div class="info"><b>Nebula Valley</b><span>em breve · 27/10</span><span class="lnk"><a href="https://whatevertr.itch.io/nebula-valley" target="_blank" rel="noopener noreferrer">itch.io ↗</a><a href="https://youtu.be/zyVpcVEAMfo" target="_blank" rel="noopener noreferrer">youtube ↗</a></span></div></div>
+      <div class="disco"><img src="__RAIZ__assets/nudfm/nebula_valley.webp" alt="Capa do disco Nebula Valley, da NUD.FM" loading="lazy"><div class="info"><b>Nebula Valley</b><span>6 faixas</span><span class="lnk"><a href="https://whatevertr.itch.io/nebula-valley" target="_blank" rel="noopener noreferrer">itch.io ↗</a><a href="https://youtu.be/zyVpcVEAMfo" target="_blank" rel="noopener noreferrer">youtube ↗</a></span></div></div>
     </div>
   </section>
 
@@ -238,6 +258,7 @@ __DIARIO__
   <section class="secao" id="s-antenor"><h2 class="cab">ANTENOR</h2><div class="lista post">
 <p>O Antenor é uma IA que vive sozinha numa ilha em pixel art, sem tarefa. Ele sente cansaço, esquece, escreve as próprias anotações e às vezes me manda cartas. Eu cuido do mundo e observo o que ele faz com a memória que tem.</p>
 <p>Ao vivo: <a href="https://www.twitch.tv/nerdunitdescription" target="_blank" rel="noopener noreferrer">twitch.tv/nerdunitdescription</a></p>
+<p>Gravações: <a href="https://www.youtube.com/playlist?list=PLFP8OeBLg7I4" target="_blank" rel="noopener noreferrer" title="ILHA do Antenor">playlist ↗</a> · <a href="https://youtu.be/gvVWvJ0DN6c" target="_blank" rel="noopener noreferrer">sessão 01</a> · <a href="https://youtu.be/90xcZPUxVBU" target="_blank" rel="noopener noreferrer">02</a> · <a href="https://youtu.be/eCcZIz8OOzI" target="_blank" rel="noopener noreferrer">03</a></p>
   </div>
 <!--SESSOES-->
 __SESSOES__
@@ -246,7 +267,8 @@ __CARDS__
   </section>
 
   <section class="secao" id="s-metodo"><h2 class="cab">MÉTODO HUMANO-IA</h2><div class="lista post">
-<p>O Método Constelação é um método de gerenciamento de fluxo de contexto para trabalho humano-IA em convívio contínuo, trabalho contínuo que permite multitask sem perda de organização ou de contexto. A IA, a partir do perfil thinker, interage com você num convívio contínuo, sem ferramentas elaboradas de memória: apenas um fluxo de contexto navegável por IA, que permite que o seu agente encontre as informações e mantenha um contexto mínimo na janela de contexto útil, para que o trabalho continue de um projeto para o outro sem novas explicações. É como ter um gerente regional para cada região/tema da sua carreira ou vida. <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">github.com/whatevertr/nud-constellation-method</a></p>
+<p>Repositório: <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">github.com/whatevertr/nud-constellation-method</a></p>
+<p>O Método Constelação é um método de gerenciamento de fluxo de contexto para trabalho humano-IA em convívio contínuo, trabalho contínuo que permite multitask sem perda de organização ou de contexto. A IA, a partir do perfil thinker, interage com você num convívio contínuo, sem ferramentas elaboradas de memória: apenas um fluxo de contexto navegável por IA, que permite que o seu agente encontre as informações e mantenha um contexto mínimo na janela de contexto útil, para que o trabalho continue de um projeto para o outro sem novas explicações. É como ter um gerente regional para cada região/tema da sua carreira ou vida.</p>
 <a href="https://whatevertr.github.io/nud-lab/assets/metodo/context-flow-day.svg" target="_blank" rel="noopener noreferrer" title="abrir o fluxo em tamanho grande"><picture><source media="(prefers-color-scheme: dark)" srcset="__RAIZ__assets/metodo/context-flow-night.svg"><img src="__RAIZ__assets/metodo/context-flow-day.svg" alt="Fluxo de contexto, com a memória curta, média e longa de cada lugar: de qualquer provedor ao contexto da galaxy, aos agentes configurados pelas três skills e ao contexto da mission, do log e do módulo; o resultado volta pra você, e o thinker decide com você e conduz o manager e os workers" style="width:100%;height:auto" loading="lazy"></picture></a>
 <p>Três documentos dizem o que o agente recebe de informação, com apenas três perfis de agente (thinker, manager e worker) que especificam o cargo/função de cada agente para uma cadeia de delegação clara no workflow de trabalho, junto com uma hierarquia de memória a partir de: regras globais; configuração imediata de agentes; e setorização de conhecimento consolidado, que funcionam como a memória do seu agente de forma fluida e de fácil gerenciamento.</p>
 <p>Gerenciar é o mesmo que trabalhar com uma pessoa: percebeu uma informação errada? Pergunta de onde ela veio. Os pisos epistêmicos e as regras de redação dão direcionamento claro sobre conferência. Vale reforçar: se você é o tipo de pessoa que xinga a IA quando se irrita com o trabalho, esse workflow não funciona, pelo mesmo motivo que não funciona com pessoas. O sistema de memória acumula a memória de que você é um babaca! E o objetivo do trabalho passa a ser agradar ao babaca, e não finalizar o projeto... 😃 just saying</p>
@@ -261,6 +283,7 @@ __CARDS__
   <div class="barra"><span class="cap"></span><form method="dialog"><button type="submit" aria-label="fechar o card"><span aria-hidden="true">//</span>FECHAR<span aria-hidden="true">_</span></button></form></div>
   <img alt="">
 </dialog>
+<button type="button" id="topo" aria-label="voltar ao topo" hidden><span aria-hidden="true">↑ </span>topo</button>
 
 <script>
 // O endereço muda sem recarregar (/ → /nudfm/), e as imagens "preguiçosas" só são buscadas quando aparecem:
@@ -275,21 +298,49 @@ document.querySelectorAll('.filtro button').forEach(b=>b.addEventListener('click
  document.querySelectorAll('.filtro button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  document.querySelectorAll('#s-diario .cartao').forEach(c=>{c.hidden=!!t&&c.dataset.tipo!==t;});
 }));
+// os vídeos do Antenor: nada é pedido ao YouTube antes do clique. O HTML traz um link (vale sem JS);
+// aqui ele vira um botão, e o clique troca o botão pelo player.
+const ID_YT=/^[A-Za-z0-9_-]{11}$/;
+function botaoVideo(id,n){
+  const b=document.createElement('button');b.type='button';b.className='tocar';
+  const seta=document.createElement('span');seta.setAttribute('aria-hidden','true');seta.textContent='\u25B6\uFE0E ';
+  b.append(seta,'assistir a sessão '+n);
+  b.addEventListener('click',()=>{
+    const f=document.createElement('iframe');
+    f.title='gravação da sessão '+n+' do Antenor';
+    f.loading='lazy';
+    f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+    const d=document.createElement('div');d.className='video';d.dataset.yt=id;d.dataset.sessao=n;
+    d.append(f);b.replaceWith(d);f.focus({preventScroll:true});
+  });
+  return b;
+}
+document.querySelectorAll('#s-antenor a.tocar[data-yt]').forEach(a=>{if(ID_YT.test(a.dataset.yt))a.replaceWith(botaoVideo(a.dataset.yt,a.dataset.sessao));});
+// no celular o Tars entra no menu, entre o índice e os links; no computador volta pro lugar dele (antes da .casca)
+const CELULAR=matchMedia('(max-width:900px)');
+function lugarDoTars(){
+  const t=document.getElementById('tars');
+  if(CELULAR.matches)document.querySelector('.lado .rodape').before(t);
+  else if(t.parentElement!==document.body)document.querySelector('.casca').before(t);
+}
+lugarDoTars();
+CELULAR.addEventListener('change',lugarDoTars);
 // os ensaios moram no site da Noa: o link antigo (nud-lab/noa/#ensaio-the-mask) leva pra lá
 const ENSAIOS_FORA={'ensaio-the-mask':'https://noa.nerdunitdescription.workers.dev/the-mask/'};
 function mostra(s,primeira){
   document.querySelectorAll('.secao').forEach(e=>e.classList.remove('ativa'));
   const alvo=document.getElementById('s-'+(s||'home'))||document.getElementById('s-home');
   alvo.classList.add('ativa');
-  // na página inicial o Tars não aparece: ele só chega depois que um capítulo é aberto
+  // marca a página inicial: no computador o Tars some nela; no celular é o contrário (só aparece nela)
   document.body.classList.toggle('na-home', alvo.id==='s-home');
   // o título da aba acompanha o capítulo aberto
   document.title={diario:'Diário de Bordo · nud-lab',noa:'Noa · nud-lab',nudfm:'NUD.FM · nud-lab',antenor:'Antenor · nud-lab',metodo:'Método humano-IA · nud-lab',sobre:'Sobre mim · nud-lab'}[s]||'nud-lab · o caderno de laboratório da whatevertr';
   document.querySelectorAll('.sumario a').forEach(a=>a.classList.toggle('ativo',a.dataset.s===s));
-  // os vídeos do Antenor só carregam quando o capítulo abre (enquanto ele está escondido, o iframe não tem endereço)
-  if(s==='antenor')document.querySelectorAll('#s-antenor iframe[data-src]').forEach(f=>{f.src=f.dataset.src;f.removeAttribute('data-src');});
-  // ao sair do capítulo, o player é trocado por um vazio: senão o som continua com o vídeo escondido
-  else document.querySelectorAll('#s-antenor iframe[src]').forEach(f=>{const n=f.cloneNode();n.dataset.src=f.src;n.removeAttribute('src');f.replaceWith(n);});
+  // ao sair do capítulo, o player volta a ser botão: senão o som continua com o vídeo escondido
+  if(s!=='antenor')document.querySelectorAll('#s-antenor .video[data-yt]').forEach(d=>d.replaceWith(botaoVideo(d.dataset.yt,d.dataset.sessao)));
   // no celular o menu fica em cima: desce até o conteúdo que acabou de trocar
   // ao abrir a página ela já está no topo: só no celular desce, e depois do primeiro desenho (sem forçar o layout)
   if(primeira){if(s&&window.innerWidth<=900)requestAnimationFrame(()=>document.querySelector('.corpo').scrollIntoView());return;}
@@ -404,6 +455,20 @@ else if(Object.hasOwn(ENSAIOS_FORA,velho)){mostra('noa',true);location.replace(E
   if(reduce){ bed=nearestPost(); if(bed){const r=bed.getBoundingClientRect();x=r.left+r.width/2-29;y=r.top-6;} sleeping=true;m.classList.add('sleeping');
     m.style.transform='translate('+x+'px,'+y+'px) rotate(3deg) scaleX(-1)'; }
   else { requestAnimationFrame(frame); }
+})();
+</script>
+<script>
+/* voltar ao topo: só aparece depois de rolar um pouco; com "reduzir movimento", vai direto, sem animação */
+(function(){
+  const b=document.getElementById('topo');
+  const ver=()=>{b.hidden=scrollY<400;};
+  addEventListener('scroll',ver,{passive:true});
+  b.addEventListener('click',()=>{
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    // o botão some lá em cima: o foco do teclado vai junto pro título, pra não se perder
+    document.querySelector('.titulo').focus({preventScroll:true});
+  });
+  ver();
 })();
 </script>
 </body>
