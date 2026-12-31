@@ -1,7 +1,9 @@
 ---
-tipo: TEXTO
 titulo: //REGISTRO_ um nome, um sentido
 data: 2026-08-11 00:25
+tipo: texto
+resumo: Organizar processo no trabalho e organizar a conversa com uma IA em casa são o mesmo problema. A base dos dois: um nome para um sentido.
+linkedin: https://lnkd.in/p/d8eijp7Z
 tags: nuddevlog devlog worklog engenhariadecontexto
 origem: https://nerdunitdescription.tumblr.com/post/824619817144320000
 ---
