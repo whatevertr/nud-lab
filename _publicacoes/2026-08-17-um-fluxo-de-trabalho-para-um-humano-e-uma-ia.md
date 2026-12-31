@@ -1,7 +1,9 @@
 ---
-tipo: TEXTO
 titulo: Um fluxo de trabalho para um humano e uma IA trabalharem juntos
 data: 2026-08-17 16:16
+tipo: texto
+resumo: Sem o teu contexto, a IA preenche o que falta com o prior genérico. O método estrutura o fluxo de contexto para o trabalho acontecer.
+linkedin: https://lnkd.in/p/dGQ4AT2Q
 tags: engenhariadecontexto contextengineering inteligênciaartificial humanaicollaboration
 origem: https://nerdunitdescription.tumblr.com/post/825223246279491584
 ---

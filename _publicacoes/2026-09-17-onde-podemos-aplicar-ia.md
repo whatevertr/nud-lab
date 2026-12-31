@@ -1,7 +1,9 @@
 ---
-tipo: TEXTO
 titulo: Onde podemos aplicar IA?
 data: 2026-09-17 00:39
+tipo: texto
+resumo: Antes de perguntar onde aplicar IA, vale perguntar se entendemos o processo. Conhecer o dado não é o mesmo que conhecer o contexto em que ele existe.
+linkedin: https://lnkd.in/p/dfnNrYV4
 tags: artificialintelligence engenhariadecontexto contextengineering art
 origem: https://nerdunitdescription.tumblr.com/post/827972753106911232
 ---

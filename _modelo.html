@@ -42,6 +42,22 @@ a{color:var(--violeta);text-decoration:none}
 .sumario a .num{color:var(--fraco)}
 .sumario a:hover,.sumario a.ativo{color:var(--laranja)}
 .sumario a.ativo .num{color:var(--laranja)}
+/* o grupo PRODUÇÕES: um botão com cara de item do sumário, e os filhos recuados, com i, ii, iii (subnível) */
+.sumario button{display:flex;align-items:baseline;gap:8px;width:100%;margin:0;padding:0;background:none;border:0;font-family:"Share Tech Mono",monospace;font-size:16px;line-height:inherit;letter-spacing:.08em;text-align:left;color:var(--texto);cursor:pointer}
+.sumario button .pts{flex:1;border-bottom:1px dotted var(--linha);transform:translateY(-4px)}
+.sumario button .num{color:var(--fraco)}
+.sumario button.tem-ativo,.sumario button.tem-ativo .num{color:var(--laranja)}
+@media (hover:hover){.sumario button:hover{color:var(--laranja)}}
+.sumario button:focus-visible,.sumario a:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
+/* o contorno é pra quem navega pelo teclado: sem o realce de toque (e o script tira o foco depois do clique) */
+.sumario a,.sumario button{-webkit-tap-highlight-color:transparent}
+.sub-sumario{list-style:none;margin:12px 0 0;padding:0 0 0 24px}
+.sub-sumario[hidden]{display:none}
+.sumario .sub-sumario li{margin:0 0 10px}
+.sumario .sub-sumario li:last-child{margin:0}
+/* numa tela baixa, com o grupo aberto, o menu rola em vez de cortar o rodapé */
+@media (min-width:901px){.lado{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--linha) transparent;padding-left:5px;padding-right:5px;margin:0 -5px}}
+@media (min-width:901px) and (max-height:730px){.lado{padding-top:32px;padding-bottom:24px}body:has(.grupo-btn[aria-expanded="true"]) #tars{display:none}}
 .rodape{margin-top:auto;padding-top:28px;font-size:12px;color:var(--fraco)}
 .redes{margin:14px 0 0}
 .redes a{margin-right:14px;font-size:12px}
@@ -92,6 +108,20 @@ h2.cab{font-weight:normal}
 .disco .info .lnk a:hover{color:var(--laranja)}
 .lista{max-width:640px}.lista .item{border-top:1px solid var(--linha);padding:18px 0}
 
+/* PUBLICAÇÕES: uma coluna de blocos só de texto; o "ler aqui" abre o texto embaixo */
+.pubs{display:flex;flex-direction:column;gap:18px;max-width:680px;margin-top:22px}
+.pub{border:1px solid var(--linha);background:var(--painel);scroll-margin-top:16px}
+.pub-info{padding:12px 16px 14px;min-width:0}
+.pub .etq{flex-wrap:wrap;gap:0 12px}
+.pub h3{font-family:"Share Tech Mono",monospace;color:var(--laranja);font-size:18px;line-height:1.4;margin:8px 0;font-weight:normal}
+.pub-info p{font-size:13px;margin:0 0 8px}
+.pub-info .pub-doi{color:var(--fraco);font-size:12px;overflow-wrap:anywhere}
+.pub-links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12px}
+.pub-links a{text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.pub-links a:hover{color:var(--laranja)}
+.pub-links a:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
+.pub-texto{border-top:1px solid var(--linha);padding:18px 16px}
+
 /* ANTENOR: as sessões, o vídeo e a grade dos cards; SOBRE MIM: os links do texto */
 #s-sobre a,#s-antenor .lista a{text-decoration:underline;text-underline-offset:3px}
 #s-sobre a:hover,#s-antenor .lista a:hover{color:var(--laranja)}
@@ -101,10 +131,6 @@ h2.cab{font-weight:normal}
 .sessao .emobra,.sessao .video{margin:14px 0}
 .video{position:relative;aspect-ratio:16/9;border:1px solid var(--linha);background:var(--painel)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-/* o botão de assistir (sem JS ele é um link pro youtube); o player só entra depois do clique */
-.tocar{display:inline-block;margin:14px 0;padding:10px 14px;background:var(--painel);border:1px solid var(--linha);border-radius:0;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--violeta);cursor:pointer}
-.tocar:hover{color:var(--laranja);border-color:var(--laranja)}
-.tocar:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
 .cards{max-width:640px;margin-top:12px;border-top:1px solid var(--linha);padding-top:26px}
 .cards h3{font-family:"Share Tech Mono",monospace;color:var(--forte);font-size:22px;margin:0 0 4px;font-weight:normal}
 .grade-cards{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
@@ -198,11 +224,15 @@ body.na-home #tars{display:none}
   <p class="sub">o caderno de laboratório</p>
   <nav class="sumario-nav" aria-label="sumário"><ul class="sumario">
     <li><a href="__RAIZ__diario/" data-s="diario">DIÁRIO DE BORDO<span class="pts"></span><span class="num">I</span></a></li>
-    <li><a href="__RAIZ__noa/" data-s="noa">NOA<span class="pts"></span><span class="num">II</span></a></li>
-    <li><a href="__RAIZ__nudfm/" data-s="nudfm">NUD.FM<span class="pts"></span><span class="num">III</span></a></li>
-    <li><a href="__RAIZ__antenor/" data-s="antenor">ANTENOR<span class="pts"></span><span class="num">IV</span></a></li>
-    <li><a href="__RAIZ__metodo/" data-s="metodo">MÉTODO HUMANO-IA<span class="pts"></span><span class="num">V</span></a></li>
-    <li><a href="__RAIZ__sobre/" data-s="sobre">SOBRE MIM<span class="pts"></span><span class="num">VI</span></a></li>
+    <li><a href="__RAIZ__metodo/" data-s="metodo">MÉTODO HUMANO-IA<span class="pts"></span><span class="num">II</span></a></li>
+    <li><a href="__RAIZ__publicacoes/" data-s="publicacoes">PUBLICAÇÕES<span class="pts"></span><span class="num">III</span></a></li>
+    <li><button type="button" class="grupo-btn" aria-expanded="false" aria-controls="sub-producoes">PRODUÇÕES<span class="pts"></span><span class="num">IV</span></button>
+      <ul class="sub-sumario" id="sub-producoes" hidden>
+        <li><a href="__RAIZ__antenor/" data-s="antenor">ANTENOR<span class="pts"></span><span class="num">i</span></a></li>
+        <li><a href="__RAIZ__nudfm/" data-s="nudfm">NUD.FM<span class="pts"></span><span class="num">ii</span></a></li>
+        <li><a href="__RAIZ__noa/" data-s="noa">NOA<span class="pts"></span><span class="num">iii</span></a></li>
+      </ul></li>
+    <li><a href="__RAIZ__sobre/" data-s="sobre">SOBRE MIM<span class="pts"></span><span class="num">V</span></a></li>
   </ul></nav>
   <div class="rodape">
     <div class="redes"><a href="https://whatevertr.tumblr.com" target="_blank" rel="noopener noreferrer">// tumblr</a><a href="https://www.youtube.com/@nerdunitdescription" target="_blank" rel="noopener noreferrer">// youtube</a><a href="https://github.com/whatevertr" target="_blank" rel="noopener noreferrer">// github</a></div>
@@ -216,6 +246,15 @@ body.na-home #tars{display:none}
 <!--DIARIO-->
 __DIARIO__
 <!--/DIARIO-->
+  </section>
+
+  <section class="secao" id="s-publicacoes">
+    <h2 class="cab">PUBLICAÇÕES<small>textos e estudos publicados</small></h2>
+    <div class="pubs">
+<!--PUBLICACOES-->
+__PUBLICACOES__
+<!--/PUBLICACOES-->
+    </div>
   </section>
 
   <section class="secao" id="s-noa">
@@ -246,10 +285,11 @@ __DIARIO__
 <p><b>O que tem aqui:</b></p>
 <ul>
 <li><a href="__RAIZ__diario/" data-ir="diario"><b>Diário de bordo</b></a><b>:</b> o que eu construí e quando, os meus devlogs e os dos meus agentes.</li>
-<li><a href="__RAIZ__noa/" data-ir="noa"><b>Noa</b></a><b>:</b> projeto criativo de imagem e vídeo com IA.</li>
-<li><a href="__RAIZ__nudfm/" data-ir="nudfm"><b>NUD.FM</b></a><b>:</b> projeto criativo de música com IA.</li>
 <li><a href="__RAIZ__metodo/" data-ir="metodo"><b>Método humano-IA</b></a><b>:</b> o Método Constelação, com <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">repositório aberto</a> e guia de instalação, caso queira testar ☺️</li>
+<li><a href="__RAIZ__publicacoes/" data-ir="publicacoes"><b>Publicações</b></a><b>:</b> os textos que eu publiquei e estudos com DOI.</li>
 <li><a href="__RAIZ__antenor/" data-ir="antenor"><b>Antenor</b></a><b>:</b> estudo exploratório e longitudinal de uma IA vivendo num mundo simulado, criado por mim junto com os meus agentes.</li>
+<li><a href="__RAIZ__nudfm/" data-ir="nudfm"><b>NUD.FM</b></a><b>:</b> projeto criativo de música com IA.</li>
+<li><a href="__RAIZ__noa/" data-ir="noa"><b>Noa</b></a><b>:</b> projeto criativo de imagem e vídeo com IA.</li>
 </ul>
 <p>A tese que eu estou testando: o que fica em volta do modelo move o resultado, de um jeito que dá para projetar. O modelo é igual para todo mundo; o harness é a afinação.</p>
 <p>Publiquei um primeiro <a href="https://doi.org/10.5281/zenodo.24216027" target="_blank" rel="noopener noreferrer">estudo com DOI</a>. Nele, um contexto mínimo mudou o jeito como os modelos se comunicam, mas não mostrou diferença na capacidade de avaliar. O que ele não mediu foi o convívio, e é aí que eu acredito que está o ganho: no conhecimento específico que se acumula trabalhando junto. Ainda não tenho um jeito de medir isso.</p>
@@ -267,7 +307,7 @@ __CARDS__
   </section>
 
   <section class="secao" id="s-metodo"><h2 class="cab">MÉTODO HUMANO-IA</h2><div class="lista post">
-<p>Repositório: <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">github.com/whatevertr/nud-constellation-method</a></p>
+<p>Repositório: <a href="https://github.com/whatevertr/nud-constellation-method" target="_blank" rel="noopener noreferrer">github.com/whatevertr/nud-constellation-method</a><br><a href="__RAIZ__publicacoes/" data-ir="publicacoes">publicações</a></p>
 <p>O Método Constelação é um método de gerenciamento de fluxo de contexto para trabalho humano-IA em convívio contínuo, trabalho contínuo que permite multitask sem perda de organização ou de contexto. A IA, a partir do perfil thinker, interage com você num convívio contínuo, sem ferramentas elaboradas de memória: apenas um fluxo de contexto navegável por IA, que permite que o seu agente encontre as informações e mantenha um contexto mínimo na janela de contexto útil, para que o trabalho continue de um projeto para o outro sem novas explicações. É como ter um gerente regional para cada região/tema da sua carreira ou vida.</p>
 <a href="https://whatevertr.github.io/nud-lab/assets/metodo/context-flow-day.svg" target="_blank" rel="noopener noreferrer" title="abrir o fluxo em tamanho grande"><picture><source media="(prefers-color-scheme: dark)" srcset="__RAIZ__assets/metodo/context-flow-night.svg"><img src="__RAIZ__assets/metodo/context-flow-day.svg" alt="Fluxo de contexto, com a memória curta, média e longa de cada lugar: de qualquer provedor ao contexto da galaxy, aos agentes configurados pelas três skills e ao contexto da mission, do log e do módulo; o resultado volta pra você, e o thinker decide com você e conduz o manager e os workers" style="width:100%;height:auto" loading="lazy"></picture></a>
 <p>Três documentos dizem o que o agente recebe de informação, com apenas três perfis de agente (thinker, manager e worker) que especificam o cargo/função de cada agente para uma cadeia de delegação clara no workflow de trabalho, junto com uma hierarquia de memória a partir de: regras globais; configuração imediata de agentes; e setorização de conhecimento consolidado, que funcionam como a memória do seu agente de forma fluida e de fácil gerenciamento.</p>
@@ -290,7 +330,8 @@ __CARDS__
 // com caminho relativo, elas iam procurar no endereço novo e falhavam na primeira visita (01/11/2026).
 // Então, antes de qualquer troca de endereço, todo caminho de imagem vira absoluto.
 document.querySelectorAll('img[src]').forEach(i=>i.setAttribute('src',i.src));
-document.querySelectorAll('a.card[href]').forEach(a=>a.setAttribute('href',a.href));
+// o mesmo com os links de dentro do site (abrir em aba nova, depois de trocar de capítulo)
+document.querySelectorAll('a[href]:not([href^="https:"])').forEach(a=>a.setAttribute('href',a.href));
 document.querySelectorAll('source[srcset]').forEach(s=>s.setAttribute('srcset',new URL(s.getAttribute('srcset'),location.href).href));
 // o filtro do diário: mostra só os posts do tipo escolhido; //TUDO_ mostra todos
 document.querySelectorAll('.filtro button').forEach(b=>b.addEventListener('click',()=>{
@@ -298,27 +339,6 @@ document.querySelectorAll('.filtro button').forEach(b=>b.addEventListener('click
  document.querySelectorAll('.filtro button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
  document.querySelectorAll('#s-diario .cartao').forEach(c=>{c.hidden=!!t&&c.dataset.tipo!==t;});
 }));
-// os vídeos do Antenor: nada é pedido ao YouTube antes do clique. O HTML traz um link (vale sem JS);
-// aqui ele vira um botão, e o clique troca o botão pelo player.
-const ID_YT=/^[A-Za-z0-9_-]{11}$/;
-function botaoVideo(id,n){
-  const b=document.createElement('button');b.type='button';b.className='tocar';
-  const seta=document.createElement('span');seta.setAttribute('aria-hidden','true');seta.textContent='\u25B6\uFE0E ';
-  b.append(seta,'assistir a sessão '+n);
-  b.addEventListener('click',()=>{
-    const f=document.createElement('iframe');
-    f.title='gravação da sessão '+n+' do Antenor';
-    f.loading='lazy';
-    f.allowFullscreen=true;
-    f.referrerPolicy='strict-origin-when-cross-origin';
-    f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
-    const d=document.createElement('div');d.className='video';d.dataset.yt=id;d.dataset.sessao=n;
-    d.append(f);b.replaceWith(d);f.focus({preventScroll:true});
-  });
-  return b;
-}
-document.querySelectorAll('#s-antenor a.tocar[data-yt]').forEach(a=>{if(ID_YT.test(a.dataset.yt))a.replaceWith(botaoVideo(a.dataset.yt,a.dataset.sessao));});
 // no celular o Tars entra no menu, entre o índice e os links; no computador volta pro lugar dele (antes da .casca)
 const CELULAR=matchMedia('(max-width:900px)');
 function lugarDoTars(){
@@ -330,24 +350,38 @@ lugarDoTars();
 CELULAR.addEventListener('change',lugarDoTars);
 // os ensaios moram no site da Noa: o link antigo (nud-lab/noa/#ensaio-the-mask) leva pra lá
 const ENSAIOS_FORA={'ensaio-the-mask':'https://noa.nerdunitdescription.workers.dev/the-mask/'};
+// o grupo PRODUÇÕES abre e fecha na própria lateral (é um botão: Enter e espaço funcionam sozinhos)
+const GRUPO=document.querySelector('.grupo-btn'), FILHOS=document.getElementById('sub-producoes');
+function grupo(abre){GRUPO.setAttribute('aria-expanded',String(abre));FILHOS.hidden=!abre;}
+GRUPO.addEventListener('click',()=>grupo(FILHOS.hidden));
+// clique de mouse ou toque (detail > 0) não deixa o contorno no sumário; Enter e espaço (detail 0) mantêm o foco
+document.querySelectorAll('.sumario a, .sumario button').forEach(e=>e.addEventListener('click',ev=>{if(ev.detail)e.blur();}));
 function mostra(s,primeira){
+  const saiuDoAntenor=s!=='antenor'&&document.getElementById('s-antenor').classList.contains('ativa');
   document.querySelectorAll('.secao').forEach(e=>e.classList.remove('ativa'));
   const alvo=document.getElementById('s-'+(s||'home'))||document.getElementById('s-home');
   alvo.classList.add('ativa');
+  // os players do Antenor só ganham o endereço aqui: nas outras páginas nada é pedido ao YouTube
+  if(alvo.id==='s-antenor')alvo.querySelectorAll('.video iframe:not([src])').forEach(f=>{f.src=f.dataset.src;});
   // marca a página inicial: no computador o Tars some nela; no celular é o contrário (só aparece nela)
   document.body.classList.toggle('na-home', alvo.id==='s-home');
   // o título da aba acompanha o capítulo aberto
-  document.title={diario:'Diário de Bordo · nud-lab',noa:'Noa · nud-lab',nudfm:'NUD.FM · nud-lab',antenor:'Antenor · nud-lab',metodo:'Método humano-IA · nud-lab',sobre:'Sobre mim · nud-lab'}[s]||'nud-lab · o caderno de laboratório da whatevertr';
-  document.querySelectorAll('.sumario a').forEach(a=>a.classList.toggle('ativo',a.dataset.s===s));
-  // ao sair do capítulo, o player volta a ser botão: senão o som continua com o vídeo escondido
-  if(s!=='antenor')document.querySelectorAll('#s-antenor .video[data-yt]').forEach(d=>d.replaceWith(botaoVideo(d.dataset.yt,d.dataset.sessao)));
+  document.title={diario:'Diário de Bordo · nud-lab',noa:'Noa · nud-lab',nudfm:'NUD.FM · nud-lab',publicacoes:'Publicações · nud-lab',antenor:'Antenor · nud-lab',metodo:'Método humano-IA · nud-lab',sobre:'Sobre mim · nud-lab'}[s]||'nud-lab · o caderno de laboratório da whatevertr';
+  document.querySelectorAll('.sumario a').forEach(a=>{const atual=a.dataset.s===s;a.classList.toggle('ativo',atual);if(atual)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  // página de um filho: o grupo já vem aberto, e o botão fica marcado mesmo se for fechado
+  const filho=!!FILHOS.querySelector('a.ativo');
+  if(filho)grupo(true);
+  GRUPO.classList.toggle('tem-ativo',filho);
+  // ao sair do capítulo, cada player é trocado por um novo, sem endereço: senão o som continua com o vídeo escondido
+  // (trocar o quadro, e não o src, não cria entrada no histórico do navegador)
+  if(saiuDoAntenor)document.querySelectorAll('#s-antenor .video iframe').forEach(f=>{const novo=f.cloneNode();novo.removeAttribute('src');f.replaceWith(novo);});
   // no celular o menu fica em cima: desce até o conteúdo que acabou de trocar
   // ao abrir a página ela já está no topo: só no celular desce, e depois do primeiro desenho (sem forçar o layout)
   if(primeira){if(s&&window.innerWidth<=900)requestAnimationFrame(()=>document.querySelector('.corpo').scrollIntoView());return;}
   if(s&&window.innerWidth<=900){document.querySelector('.corpo').scrollIntoView({behavior:'smooth'})}else{window.scrollTo(0,0)}
 }
 // endereços de verdade (sem #): cada capítulo tem a sua pasta; o menu troca o conteúdo sem recarregar
-const CAPITULOS=['diario','noa','nudfm','antenor','metodo','sobre'];
+const CAPITULOS=['diario','publicacoes','noa','nudfm','antenor','metodo','sobre'];
 const RAIZ=document.body.dataset.raiz, INICIAL=document.body.dataset.inicial;
 const BASE=new URL(RAIZ||'./', location.href).pathname;   // a raiz do site, calculada uma vez (o endereço muda a cada clique)
 function urlDe(s){return BASE+(s?s+'/':'');}
@@ -366,12 +400,27 @@ if(GRANDE&&GRANDE.showModal){
     GRANDE.querySelector('.cap').textContent=a.querySelector('.leg').textContent;GRANDE.showModal();}));
   GRANDE.addEventListener('click',ev=>{if(ev.target===GRANDE)GRANDE.close();});
 }
-addEventListener('popstate',()=>mostra(capituloDoEndereco()));
+// PUBLICAÇÕES: "ler aqui" abre o texto no próprio bloco, e o endereço vira /publicacoes/#nome (dá pra mandar pra alguém)
+const LER=document.querySelectorAll('a.ler');
+function poeTexto(a,abre){a.setAttribute('aria-expanded',String(abre));a.textContent=abre?'fechar o texto':'ler aqui';document.getElementById(a.getAttribute('aria-controls')).hidden=!abre;}
+function textoDoEndereco(){
+  if(capituloDoEndereco()!=='publicacoes')return;
+  const id=location.hash.slice(1);
+  LER.forEach(a=>{const meu=a.dataset.pub===id;poeTexto(a,meu);if(meu)requestAnimationFrame(()=>document.getElementById(id).scrollIntoView());});
+}
+LER.forEach(a=>a.addEventListener('click',ev=>{
+  if(ev.ctrlKey||ev.metaKey||ev.shiftKey)return;   // abrir em aba nova continua funcionando
+  ev.preventDefault();
+  const abre=a.getAttribute('aria-expanded')!=='true';
+  poeTexto(a,abre);
+  history.replaceState(null,'',urlDe('publicacoes')+(abre?'#'+a.dataset.pub:''));
+}));
+addEventListener('popstate',()=>{mostra(capituloDoEndereco());textoDoEndereco();});
 // links antigos com # (nud-lab/#noa) vão pro endereço novo (nud-lab/noa/)
 const velho=location.hash.slice(1);
 if(CAPITULOS.includes(velho)){history.replaceState(null,'',urlDe(velho));mostra(velho,true);}
 // o link antigo de um ensaio leva pro ensaio no site da Noa
-else if(Object.hasOwn(ENSAIOS_FORA,velho)){mostra('noa',true);location.replace(ENSAIOS_FORA[velho]);}else{mostra(INICIAL,true);}
+else if(Object.hasOwn(ENSAIOS_FORA,velho)){mostra('noa',true);location.replace(ENSAIOS_FORA[velho]);}else{mostra(INICIAL,true);textoDoEndereco();}
 </script>
 <script>
 (function(){
@@ -426,7 +475,7 @@ else if(Object.hasOwn(ENSAIOS_FORA,velho)){mostra('noa',true);location.replace(E
   },{passive:true}));
   function nearestPost(){
     let best=null,bd=1e18;
-    document.querySelectorAll('.secao.ativa .cartao, .secao.ativa .disco').forEach(p=>{
+    document.querySelectorAll('.secao.ativa .cartao, .secao.ativa .disco, .secao.ativa .pub').forEach(p=>{
       const r=p.getBoundingClientRect();
       if(r.bottom<0||r.top>innerHeight) return;           // só caixas visíveis
       const cx=r.right-40, cy=r.top+30, d=(cx-x)**2+(cy-y)**2;
