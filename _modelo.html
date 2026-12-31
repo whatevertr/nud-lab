@@ -73,6 +73,8 @@ h2.cab{font-weight:normal}
 .cartao h3{font-family:"Share Tech Mono",monospace;color:var(--forte);font-size:22px;margin:10px 0 8px;font-weight:normal}
 .cartao p{margin:0 0 10px}
 .emobra{color:var(--fraco);font-size:13px;margin:18px 0 0}
+/* a etiqueta do tipo (//TARS-LOG_, //TEXTO_...) em laranja diz o que cada bloco é; a data fica como está */
+#s-diario .etq>span:first-child,.pub .etq>span:first-child{color:var(--laranja)}
 /* o texto dos posts que vieram dos tumblrs */
 .cartao time{color:var(--fraco)}
 .post{overflow-wrap:anywhere}
@@ -88,8 +90,8 @@ h2.cab{font-weight:normal}
 .cab{font-family:"Share Tech Mono",monospace;color:var(--forte);font-size:30px;letter-spacing:.14em;margin:0 0 4px}
 .cab small{display:block;font-size:13px;color:var(--violeta);letter-spacing:.08em}
 /* DIÁRIO: o filtro por tipo de post */
-.filtro{display:flex;flex-wrap:wrap;gap:6px 24px;max-width:640px;margin:0 0 18px}
-.filtro button{background:none;border:0;padding:7px 0;font-family:"Share Tech Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--fraco);cursor:pointer}
+.filtro{display:flex;flex-wrap:wrap;gap:4px 20px;max-width:640px;margin:16px 0 10px}
+.filtro button{background:none;border:0;padding:7px 0;font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--fraco);cursor:pointer}
 .filtro button:hover{color:var(--violeta)}
 .filtro button[aria-pressed="true"]{color:var(--laranja);text-decoration:underline;text-underline-offset:5px}
 .filtro button:focus-visible{outline:2px solid var(--violeta);outline-offset:3px}
@@ -113,7 +115,7 @@ h2.cab{font-weight:normal}
 .pub{border:1px solid var(--linha);background:var(--painel);scroll-margin-top:16px}
 .pub-info{padding:12px 16px 14px;min-width:0}
 .pub .etq{flex-wrap:wrap;gap:0 12px}
-.pub h3{font-family:"Share Tech Mono",monospace;color:var(--laranja);font-size:18px;line-height:1.4;margin:8px 0;font-weight:normal}
+.pub h3{font-family:"Share Tech Mono",monospace;color:var(--forte);font-size:18px;line-height:1.4;margin:8px 0;font-weight:normal}
 .pub-info p{font-size:13px;margin:0 0 8px}
 .pub-info .pub-doi{color:var(--fraco);font-size:12px;overflow-wrap:anywhere}
 .pub-links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12px}
@@ -243,6 +245,7 @@ body.na-home #tars{display:none}
   <section class="secao ativa" id="s-home"></section>
 
   <section class="secao" id="s-diario">
+    <h2 class="cab">DIÁRIO DE BORDO<small>os meus devlogs e os dos meus agentes</small></h2>
 <!--DIARIO-->
 __DIARIO__
 <!--/DIARIO-->
